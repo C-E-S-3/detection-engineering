@@ -1,0 +1,60 @@
+title: Telegram Public Channel Or Telegraph Page Fetched By Non-Browser Process
+id: cf6362e7-65a8-41eb-a52d-a0a57a124843
+status: experimental
+description: |
+  Detects an outbound network connection from a non-browser process to Telegram's
+  public web front-ends (t.me, telegram.me, telegram.dog) or to Telegraph
+  (telegra.ph). Malware uses these pages as a dead-drop resolver: the operator posts
+  the current C2 address in a public channel, an invite-link preview or a Telegraph
+  page, and the stager scrapes the HTML to find its next stage. The C2 can then rotate
+  without touching the implant, and the lookup goes to a reputable domain. A campaign of
+  trojanized MSIX/Electron authenticator apps published through the Microsoft Store
+  used this method: its PowerShell stager read the next-stage C2 URL from private
+  Telegram channel invite previews (t.me/+...). Infostealer families use the same
+  method on every platform. Bot integrations use api.telegram.org, which this rule
+  ignores (the chat-webhook rule covers that endpoint). A server process that downloads
+  a human-facing Telegram page is unusual.
+references:
+  - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+  - https://attack.mitre.org/techniques/T1102/001/
+author: threat-intel-sigma-agent
+date: '2026/12/01'
+tags:
+  - attack.command_and_control
+  - attack.t1102.001
+  - attack.t1071.001
+  # Risk score: suspicious on a server, but chat/RSS link-preview services can fetch t.me pages a user pasted; 0 hits in 14 days, scored from the rule.
+  - risk.score.50
+logsource:
+  product: linux
+  category: network_connection
+detection:
+  selection:
+    - DestinationHostname:
+        - 't.me'
+        - 'telegram.me'
+        - 'telegram.dog'
+        - 'telegra.ph'
+    - DestinationHostname|endswith:
+        - '.t.me'
+        - '.telegram.me'
+        - '.telegra.ph'
+  filter_browser:
+    # Image is on every Sysmon network_connection event, so negating it is safe.
+    Image|endswith:
+      - '/firefox'
+      - '/firefox-bin'
+      - '/chrome'
+      - '/chromium'
+      - '/chromium-browser'
+      - '/msedge'
+      - '/brave'
+      - '/opera'
+      - '/vivaldi-bin'
+      - '/Telegram'
+      - '/telegram-desktop'
+  condition: selection and not filter_browser
+falsepositives:
+  - Chat, wiki or RSS services that build link previews or follow Telegram channels (Matrix/Mattermost URL unfurling, RSSHub, FreshRSS)
+  - An administrator fetching a t.me link with curl or wget
+level: medium
