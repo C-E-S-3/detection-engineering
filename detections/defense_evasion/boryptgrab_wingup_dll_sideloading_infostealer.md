@@ -62,6 +62,7 @@ by Processes.dest Processes.user Processes.parent_process_name
 |-------|-----------|
 | Unknown (BoryptGrab campaign, June–July 2026) | [Arctic Wolf — BoryptGrab Fake GitHub Repositories (2026-07-14)](https://arcticwolf.com/resources/blog/fake-github-repositories-deliver-boryptgrab-lineage-infostealer/) |
 | Unknown (Vidar MaaS ecosystem, overlapping infrastructure) | [MITRE ATT&CK S0673 — Vidar](https://attack.mitre.org/software/S0673/) |
+| Unknown (TrojanPony campaign, July–November 2026) | Same WinGUP.exe + libcurl.dll technique targeted at Claude Code skill developers; MopsStealer payload; 487 GitHub repos; AIR Security November 26, 2026 — [Dark Reading](https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos) |
 
 ## References
 

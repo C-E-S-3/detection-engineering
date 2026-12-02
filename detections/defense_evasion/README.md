@@ -50,6 +50,7 @@ Detections for techniques adversaries use to avoid detection, including abuse of
 | [VMware ESXi Audit Log Disabled (Warp Panda / CVE-2026-41709)](vmware_esxi_audit_log_disabled_warp_panda_cve_2026_41709.md) | T1562.001, T1562.008 | VMware ESXi audit record or syslog configuration disabled/modified; CVE-2026-41709 exploited by Warp Panda (China-nexus) to suppress forensic visibility on hypervisors; CISA KEV Oct 28, 2026 |
 | [AuditTeam OpsAgent kvcore.sys BYOVD EDR Kill](auditteam_opsagent_kvcore_byovd_edr_kill.md) | T1562.001, T1543.003 | AuditTeam ransomware deploys legitimately signed Beijing Jiangmin Antivirus kvcore.sys kernel driver via BYOVD to terminate ~220 security tool processes (Defender, ESET, Kaspersky, Sysmon, Splunk) via \KvCorePortX0 filter port before ransomware deployment; Kaspersky GReAT November 2026 |
 | [RevStealer Electron App AppData Defender Exclusion Bypass](revstealer_electron_app_defender_exclusion_appdata.md) | T1562.001, T1204.002 | PowerShell spawned by an Electron app adding obfuscated AppData subdirectory to Defender exclusions — trojanized fake Claude Opus 5 Free Desktop delivering RevStealer infostealer; Morphisec November 2026 |
+| [TrojanPony MopsStealer RuntimeBroker.exe Masquerade](trojanpony_mopsstealer_runtimebroker_masquerade.md) | T1036.005, T1055 | MopsStealer infostealer payload running from C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe — TrojanPony campaign distributing malware via 487 fake Claude Code skill repos; AIR Security November 2026 |
 
 ---
 
