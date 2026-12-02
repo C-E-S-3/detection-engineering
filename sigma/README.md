@@ -13,7 +13,8 @@ sigma/
 ├── idp/        # identity provider application logs (custom log type)
 ├── traefik/    # Traefik JSON access log (custom log type)
 ├── wazuh/      # Wazuh alerts.json (custom log type, siem-wazuh-alerts)
-└── pam/        # PAM / bastion audit: JumpServer + Teleport (custom log type, siem-pam)
+├── pam/        # PAM / bastion audit: JumpServer + Teleport (custom log type, siem-pam)
+└── container_cve/  # container image CVE findings (custom log type, siem-container-cve)
 ```
 
 ## Conventions
@@ -43,6 +44,13 @@ Field names:
   (absent when no router matched) and `traefik.OriginStatus` (status the backend
   returned, `0` when no backend answered; present on every event, so safe to negate).
 - **wazuh:** raw alerts.json names. FIM path is `syscheck.path`.
+- **container_cve:** Grype finding documents. `vulnerability.severity` is a
+  lowercase word (`critical`, `high`, `medium`, `low`, `negligible`).
+  `vulnerability.id` is the CVE. `finding_status` is `new` on every document
+  this pipeline writes (repeat scans are not re-emitted). `fix.state` is the
+  scanner's fix state (`fixed` when a patched version exists). Also present:
+  `host.name`, `container.name`, `image.name`, `image.digest`,
+  `package.name`, `package.version`, `package.fixed_version`, `first_seen`.
 - **pam:** ECS names shared by every product: `event.module` (`jumpserver`,
   `teleport`), `event.dataset`, `event.action`, `event.outcome`, `event.category`,
   `user.name`, `user.target.name`, `source.ip`, `destination.*`,
