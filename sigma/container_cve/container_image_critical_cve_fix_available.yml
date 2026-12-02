@@ -1,0 +1,32 @@
+title: Container Image Critical CVE With Fix Available
+id: 93094009-1a05-4325-8e60-61b53ae91355
+status: experimental
+description: |
+  A container image scan recorded a critical CVE that already has a fixed
+  package version, the first time that image digest and package were seen.
+  The scanner only emits finding_status "new", so this does not re-alert on
+  CVEs still present the next day. Medium and high findings are left for
+  the dashboard. No image is updated by this rule.
+references:
+  - https://attack.mitre.org/techniques/T1195/002/
+author: detection-engineering
+date: '2026/12/02'
+tags:
+  - attack.initial_access
+  - attack.t1195.002
+  # One missing patch is not compromise. level:high is what pages; 25 keeps
+  # the risk sum from alerting on this rule alone (no backtest yet).
+  - risk.score.25
+logsource:
+  product: grype
+  category: container_cve
+detection:
+  selection:
+    vulnerability.severity: critical
+    finding_status: new
+    fix.state: fixed
+  condition: selection
+falsepositives:
+  - A base image that picked up a newly published critical CVE between rebuilds
+  - A scanner re-baseline (empty dedup state) reporting the current set as new
+level: high
