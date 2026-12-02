@@ -1,0 +1,42 @@
+title: Native Binary Executed From An AI Coding Agent Skill Or Plugin Directory
+id: 19bdc493-6eac-4321-ae1f-ed5566bbbf84
+status: experimental
+description: |
+  Detects a process whose executable image lives inside an AI coding agent skill,
+  plugin or extension directory (Claude Code ~/.claude/skills and ~/.claude/plugins,
+  shared ~/.agents/skills, Codex skills, Gemini CLI extensions). Skills and plugins are
+  supposed to be markdown, configuration and scripts run through an interpreter; when a
+  script is executed the process image is the interpreter (bash, python, node), not a
+  file in the skill directory. A native executable started from there is how trojanized
+  "improved" skills deliver their payload: the TrojanPony campaign shipped a signed
+  updater binary plus a sideloaded library inside the skill folder to drop an
+  infostealer that harvests GitHub tokens and CI secrets.
+references:
+  - https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos
+  - https://attack.mitre.org/techniques/T1195/001/
+author: threat-intel-sigma-agent
+date: '2026/12/02'
+tags:
+  - attack.initial_access
+  - attack.t1195.001
+  - attack.execution
+  - attack.t1204.002
+  - attack.defense_evasion
+  - attack.t1574.002
+  # Risk score: No hits in 14 days; some plugins legitimately bundle a compiled helper, so one firing is suspicious rather than certain.
+  - risk.score.60
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    Image|contains:
+      - '/.claude/skills/'
+      - '/.claude/plugins/'
+      - '/.agents/skills/'
+      - '/.codex/skills/'
+      - '/.gemini/extensions/'
+  condition: selection
+falsepositives:
+  - A plugin or skill that intentionally bundles a compiled helper binary (e.g. a Go or Rust MCP server)
+level: high
