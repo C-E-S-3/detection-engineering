@@ -14,7 +14,8 @@ sigma/
 ├── traefik/    # Traefik JSON access log (custom log type)
 ├── wazuh/      # Wazuh alerts.json (custom log type, siem-wazuh-alerts)
 ├── pam/        # PAM / bastion audit: JumpServer + Teleport (custom log type, siem-pam)
-└── container_cve/  # container image CVE findings (custom log type, siem-container-cve)
+├── container_cve/  # container image CVE findings (custom log type, siem-container-cve)
+└── suricata/   # Suricata IDS eve.json alerts (custom log type, siem-suricata)
 ```
 
 ## Conventions
@@ -57,6 +58,15 @@ Field names:
   `process.command_line` (session commands); product fields under
   `jumpserver.<category>.*` (e.g. `jumpserver.session_command.risk_level`,
   `jumpserver.operation.resource_type`, `jumpserver.login.reason`) and `teleport.*`.
+
+- **suricata:** eve.json `alert` records only, normalised to ECS: `event.severity`
+  (Suricata priority, 1 = most severe), `rule.name` (signature), `rule.id` (signature
+  id), `rule.category` (classtype description, e.g. `Misc Attack`,
+  `Potential Corporate Privacy Violation`), `source.ip` / `source.port`,
+  `destination.ip` / `destination.port`, `network.transport`, `observer.ingress.interface.name`.
+  The raw record is kept under `suricata.eve.*` (`suricata.eve.flow.src_ip` is the flow
+  initiator, which differs from `source.ip` on `to_client` alerts such as Tor relay
+  signatures). Use `rule.category`, present on every alert, for negations.
 
 Keep rules generic: no environment-specific hostnames, addresses or account names
 (those belong in a private rule set).

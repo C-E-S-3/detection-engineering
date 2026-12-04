@@ -1,0 +1,52 @@
+title: Suricata Priority 1 Threat Alert
+id: 3e8f98d7-8988-4aad-af0a-03abeec7aba3
+status: experimental
+description: |
+  Raises a Suricata IDS alert to a SIEM finding when the signature is one Suricata itself
+  ranks as priority 1 (most severe), or when its classtype names malicious activity
+  (trojan, command and control, exploit, privilege gain, web application attack, mining)
+  whatever its priority.
+  Policy and application-identification signatures ("Potential Corporate Privacy
+  Violation", for example the OPNsense app-detection ruleset flagging mail or chat
+  services) are also priority 1 but describe permitted usage, not attacks: they are
+  excluded. rule.category is present on every Suricata alert, so the negation does not
+  drop events.
+references:
+  - https://docs.suricata.io/en/latest/rules/meta.html#classtype
+  - https://attack.mitre.org/techniques/T1071/
+author: homelab detection engineering
+date: '2026/12/04'
+tags:
+  - attack.command-and-control
+  - attack.t1071
+  - attack.initial-access
+  - attack.t1190
+  # Risk score: zero hits on the first day of data; a priority-1 or malicious-classtype
+  # signature is a strong network indicator on its own, but IDS signatures do misfire.
+  - risk.score.60
+logsource:
+  product: suricata
+  service: eve
+detection:
+  selection_priority:
+    event.severity: 1
+  filter_policy:
+    rule.category: 'Potential Corporate Privacy Violation'
+  selection_malicious_class:
+    rule.category:
+      - 'A Network Trojan was detected'
+      - 'Malware Command and Control Activity Detected'
+      - 'Domain Observed Used for C2 Detected'
+      - 'Successful Administrator Privilege Gain'
+      - 'Successful User Privilege Gain'
+      - 'Attempted Administrator Privilege Gain'
+      - 'Exploit Kit Activity Detected'
+      - 'Executable code was detected'
+      - 'Targeted Malicious Activity was Detected'
+      - 'Web Application Attack'
+      - 'Crypto Currency Mining Activity Detected'
+  condition: (selection_priority and not filter_policy) or selection_malicious_class
+falsepositives:
+  - Signature misfires on legitimate traffic (tune per signature id once seen)
+  - Authorised penetration tests and purple-team exercises
+level: high

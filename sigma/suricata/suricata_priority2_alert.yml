@@ -1,0 +1,38 @@
+title: Suricata Priority 2 Alert
+id: 9bd87ac2-489b-4624-a1e4-37215e2dcedc
+status: experimental
+description: |
+  Records Suricata IDS alerts of priority 2 (scans, attempted information leaks, Tor
+  relay or exit traffic, other "Misc Attack" signatures) as risk for the client that sent
+  them, without paging. On its own one of these is usually benign: rate-based scan
+  signatures fire on bursts of normal connections (for example several scheduled git
+  fetches over SSH within a second), and Tor signatures fire on any Tor client. Next to
+  host-side detections for the same entity it adds context.
+  Policy and application-identification signatures are excluded (rule.category is
+  present on every Suricata alert).
+references:
+  - https://docs.suricata.io/en/latest/rules/meta.html#classtype
+author: homelab detection engineering
+date: '2026/12/04'
+tags:
+  - attack.discovery
+  - attack.t1046
+  - attack.command-and-control
+  - attack.t1090.003
+  # Risk score: 39 hits over 3 entities on the first day, all benign (scheduled git over
+  # SSH, an OSINT tool's Tor proxy, a monitoring agent's ACK-only probes); weak alone.
+  - risk.score.15
+logsource:
+  product: suricata
+  service: eve
+detection:
+  selection:
+    event.severity: 2
+  filter_policy:
+    rule.category: 'Potential Corporate Privacy Violation'
+  condition: selection and not filter_policy
+falsepositives:
+  - Rate-based "SSH Scan OUTBOUND" signatures on hosts that run several git-over-SSH fetches at once
+  - Legitimate Tor clients (OSINT tooling, privacy browsers)
+  - Monitoring agents that send ACK-only probes (matched as NMAP -sA)
+level: medium
