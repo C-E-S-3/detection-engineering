@@ -1,0 +1,45 @@
+title: Telegram Bot API Connection From Linux Server Process
+id: 8e8d1bbf-8746-4eee-a8ac-9c235862b101
+status: experimental
+description: |
+  Detects an outbound network connection from any Linux process (other than a
+  Telegram desktop client) to the Telegram Bot API (api.telegram.org). RATs and
+  stealers use a Telegram bot as a free, TLS-protected, bidirectional C2 channel:
+  the implant long-polls getUpdates for operator commands and posts results with
+  sendMessage / sendDocument. The Neural Override Python RAT uses a Telegram bot for
+  C2 and an LLM API (OpenRouter) to plan its own actions; many other families
+  (Python, Go and Node.js RATs, infostealers) do the same. The companion rule
+  for writable-directory binaries misses implants run by an interpreter installed in a
+  normal path (python3 script.py, node bot.js) or dropped elsewhere. This rule keys on
+  the endpoint whatever the process path, so it also fires for legitimate alerting
+  bots: it is risk-only and gains weight when an LLM-API, discovery or persistence
+  rule fires on the same host.
+references:
+  - https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+  - https://attack.mitre.org/techniques/T1102/002/
+author: threat-intel-sigma-agent
+date: '2026/12/05'
+tags:
+  - attack.command_and_control
+  - attack.t1102.002
+  - attack.t1071.001
+  - attack.exfiltration
+  - attack.t1567
+  # Risk score: 0 hits in 14 days, but Telegram alerting bots are a common benign class this rule cannot filter; with an LLM-API rule on the same host it reaches 100.
+  - risk.score.40
+logsource:
+  product: linux
+  category: network_connection
+detection:
+  selection:
+    DestinationHostname: 'api.telegram.org'
+  filter_client:
+    # Image is on every Sysmon network_connection event, so negating it is safe.
+    Image|endswith:
+      - '/Telegram'
+      - '/telegram-desktop'
+  condition: selection and not filter_client
+falsepositives:
+  - Monitoring or alerting integrations that notify through a Telegram bot (Uptime Kuma, Grafana, Alertmanager, Zabbix, Netdata, Home Assistant, cron scripts using curl)
+  - Self-hosted Telegram bots
+level: medium
