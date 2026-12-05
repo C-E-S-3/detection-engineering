@@ -941,3 +941,16 @@ bigstake[.]club,https://www.pointwild.com/threat-intelligence/on-chain-and-out-o
 ceomutual[.]com[.]mx,https://www.pointwild.com/threat-intelligence/on-chain-and-out-of-reach-clickfix-campaign-delivers-windows-and-macos-malware-from-the-blockchain/,2026-12-04,ClickFix/EtherHiding campaign: macOS backdoor delivery domain (compromised site with fake reCAPTCHA overlay); PointWild Dec 2026
 nowfromhome[.]com,https://www.pointwild.com/threat-intelligence/on-chain-and-out-of-reach-clickfix-campaign-delivers-windows-and-macos-malware-from-the-blockchain/,2026-12-04,ClickFix/EtherHiding campaign: macOS backdoor delivery domain (compromised site with fake reCAPTCHA overlay); PointWild Dec 2026
 ultranetqwm[.]cc,https://www.pointwild.com/threat-intelligence/on-chain-and-out-of-reach-clickfix-campaign-delivers-windows-and-macos-malware-from-the-blockchain/,2026-12-04,ClickFix/EtherHiding campaign: RtkAudioService Windows stealer C2 domain (resolved via DNS-over-HTTPS to bypass DNS monitoring); PointWild Dec 2026
+gskill[.]cfd,https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/,2026-12-05,G.SKILL official website compromise — malicious download distribution domain registered 2026-12-01 via NiceNIC; HijackLoader via Twake.exe; campaign ID gskill03; Dec 2026
+3z4[.]xyz,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Chinese-speaking threat actor (medium confidence); Dec 2026
+a2d[.]pw,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+v5[.]p9a[.]xyz,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+4ad[.]pw,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+13d[.]pw,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+2x1[.]xyz,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+g5k[.]xyz,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+1f46k[.]sbs,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+3gi8r[.]sbs,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+v2[.]p9a[.]xyz,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+l9t[.]xyz,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
+v3[.]p9a[.]xyz,https://github.com/eset/malware-ioc/tree/master/tzrat,2026-12-05,TZRat Android RAT C2 server; ESET malware-ioc; Dec 2026
